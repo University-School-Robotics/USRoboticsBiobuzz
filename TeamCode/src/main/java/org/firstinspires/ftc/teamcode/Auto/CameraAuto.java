@@ -114,6 +114,7 @@ public class CameraAuto extends LinearOpMode {
     private void waitForTip() {
         while (opModeIsActive()) {
             applyMaxExposureOnceStreamReady();
+            if(opModeIsActive()){OpModeStorage.autonomousEndPose = follower.pose();}
             if (findAllianceCluster()!=null){
                 doneWaiting = true;
                 return;
